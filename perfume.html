@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Mostafa Perfume's</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F0D060;
+            --gold-dark: #8B6914;
+            --black: #0A0A0A;
+            --black-light: #1A1A1A;
+            --white: #FFFFFF;
+            --gray: #CCCCCC;
+            --glass: rgba(255,255,255,0.05);
+            --shadow: 0 8px 32px rgba(0,0,0,0.3);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding-bottom: 120px;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+        header {
+            background: linear-gradient(180deg, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.9) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            object-fit: cover;
+            box-shadow: 0 0 25px rgba(212,175,55,0.4);
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .logo-img:hover {
+            box-shadow: 0 0 40px rgba(212,175,55,0.7);
+            transform: scale(1.05);
+        }
+
+        .brand-name {
+            color: var(--gold);
+            font-size: 1.6em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(212,175,55,0.3);
+        }
+
+        .brand-tagline {
+            color: var(--gray);
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .quran-section {
+            text-align: center;
+            padding: 15px;
+            margin: 10px 20px;
+            background: var(--glass);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            flex-direction: column;
+        }
+
+        .quran-info {
+            color: var(--gold);
+            font-size: 0.9em;
+            text-align: center;
+        }
+
+        .quran-info .surah {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .quran-info .reciter {
+            color: var(--gray);
+            font-size: 0.85em;
+        }
+
+        .quran-info .ayat {
+            color: var(--gold-light);
+            font-size: 0.85em;
+        }
+
+        .quran-youtube-btn {
+            background: #FF0000;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quran-youtube-btn:hover {
+            background: #CC0000;
+            box-shadow: 0 5px 20px rgba(255,0,0,0.5);
+            transform: scale(1.05);
+        }
+
+        .add-product-section {
+            background: var(--black-light);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin: 20px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .add-product-section h3 {
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-row input,
+        .form-row select {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 10px;
+            color: var(--white);
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-row input:focus,
+        .form-row select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212,175,55,0.2);
+        }
+
+        .form-row select {
+            background: rgba(10,10,10,0.8);
+        }
+
+        .form-row select option {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .form-row input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .add-btn {
+            width: 100%;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 14px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .add-btn:hover {
+            background: var(--gold-light);
+            box-shadow: 0 5px 25px rgba(212,175,55,0.5);
+            transform: scale(1.02);
+        }
+
+        .products-display {
+            padding: 10px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .products-display h3 {
+            color: var(--gold);
+            text-align: center;
+            margin: 25px 0 15px;
+            font-size: 1.4em;
+        }
+
+        .product-card {
+            background: var(--glass);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            transition: all 0.3s;
+            flex-wrap: wrap;
+        }
+
+        .product-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 5px 20px rgba(212,175,55,0.15);
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .product-name {
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: var(--gold-dark);
+            color: var(--white);
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-top: 5px;
+        }
+
+        .product-category.perfume { background: #6B3A8E; }
+        .product-category.arabic { background: #8B4513; }
+        .product-category.french { background: #1E3A5F; }
+        .product-category.oud { background: #3E2723; }
+
+        .product-price {
+            color: var(--gold-light);
+            font-weight: bold;
+            font-size: 1.3em;
+            text-shadow: 0 0 10px rgba(240,208,96,0.3);
+            white-space: nowrap;
+        }
+
+        .delete-product {
+            background: #FF4444;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .delete-product:hover {
+            background: #FF0000;
+            transform: scale(1.1);
+        }
+
+        .no-products {
+            text-align: center;
+            color: var(--gray);
+            padding: 40px 20px;
+            font-size: 1.1em;
+        }
+
+        .order-section {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .order-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 30px;
+            font-size: 1.3em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(37,211,102,0.3);
+        }
+
+        .order-btn:hover {
+            background: #1EBE56;
+            box-shadow: 0 12px 35px rgba(37,211,102,0.5);
+            transform: translateY(-3px);
+        }
+
+        .order-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .products-count {
+            color: var(--gold);
+            text-align: center;
+            font-size: 1em;
+            margin-top: 5px;
+        }
+
+        .social-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--black-light);
+            border-top: 2px solid var(--gold-dark);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            z-index: 900;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .social-link.whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .social-link.whatsapp:hover {
+            background: #1EBE56;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+        }
+
+        .social-link.facebook {
+            background: #1877F2;
+            color: white;
+        }
+
+        .social-link.facebook:hover {
+            background: #155DBF;
+            box-shadow: 0 5px 20px rgba(24,119,242,0.4);
+        }
+
+        .social-link .icon {
+            font-size: 1.5em;
+        }
+
+        @media (max-width: 480px) {
+            .brand-name { font-size: 1.3em; }
+            .logo-img { width: 70px; height: 70px; }
+            .form-row { flex-direction: column; }
+            .social-bar { padding: 10px 15px; gap: 10px; }
+            .social-link { padding: 8px 15px; font-size: 0.85em; }
+            .quran-section { margin: 10px; padding: 12px; }
+            .product-card { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== Header ========== -->
+    <header>
+        <img src="https://up6.cc/2026/04/177721657349021.png" alt="Mohamed Mostafa Perfume's Logo" class="logo-img">
+        <div class="brand-name">Mohamed Mostafa Perfume's</div>
+        <div class="brand-tagline">عطور فاخرة تجمع بين الأصالة العربية والأناقة الفرنسية</div>
+    </header>
+
+    <!-- ========== Quran Section ========== -->
+    <div class="quran-section">
+        <div class="quran-info">
+            <div class="surah">📖 سورة النجم</div>
+            <div class="reciter">🎙️ الشيخ محمد صديق المنشاوي</div>
+            <div class="ayat">📌 الآيات 39-41</div>
+        </div>
+        <button class="quran-youtube-btn" onclick="window.open('https://www.youtube.com/watch?v=8gV1G3XBFxk', '_blank')">
+            ▶ استمع لسورة النجم
+        </button>
+    </div>
+
+    <!-- ========== Add Product Form ========== -->
+    <div class="add-product-section">
+        <h3>✨ أضف منتج جديد</h3>
+        <div class="form-row">
+            <input type="text" id="productName" placeholder="اسم المنتج">
+            <input type="number" id="productPrice" placeholder="السعر (ج)" min="1">
+        </div>
+        <div class="form-row">
+            <select id="productCategory">
+                <option value="">اختر القسم</option>
+                <option value="perfume">🌟 عطور</option>
+                <option value="arabic">🕌 عربي</option>
+                <option value="french">🇫🇷 فرنسي</option>
+                <option value="oud">🪵 عود</option>
+            </select>
+        </div>
+        <button class="add-btn" onclick="addProduct()">➕ أضف المنتج</button>
+    </div>
+
+    <!-- ========== Products Display ========== -->
+    <div class="products-display">
+        <h3>📋 المنتجات</h3>
+        <div id="productsContainer">
+            <div class="no-products">لا توجد منتجات مضافة بعد. أضف منتجك الأول! ✨</div>
+        </div>
+    </div>
+
+    <!-- ========== Order Button ========== -->
+    <div class="order-section">
+        <div class="products-count" id="productsCount">عدد المنتجات: 0</div>
+        <br>
+        <button class="order-btn" id="orderBtn" onclick="sendOrder()" disabled>📲 اطلب الآن عبر واتساب</button>
+    </div>
+
+    <!-- ========== Social Bar ========== -->
+    <div class="social-bar">
+        <a href="https://wa.me/201065069335" target="_blank" class="social-link whatsapp">
+            <span class="icon">💬</span> واتساب
+        </a>
+        <a href="https://www.facebook.com/MidoMostafaVip" target="_blank" class="social-link facebook">
+            <span class="icon">📘</span> فيسبوك
+        </a>
+    </div>
+
+    <script>
+        let products = JSON.parse(localStorage.getItem('mmp_products')) || [];
+
+        function init() {
+            renderProducts();
+            updateOrderButton();
+        }
+
+        function addProduct() {
+            const nameInput = document.getElementById('productName');
+            const priceInput = document.getElementById('productPrice');
+            const categoryInput = document.getElementById('productCategory');
+            
+            const name = nameInput.value.trim();
+            const price = parseInt(priceInput.value);
+            const category = categoryInput.value;
+            
+            if (!name) {
+                alert('⚠️ من فضلك أدخل اسم المنتج');
+                nameInput.focus();
+                return;
+            }
+            
+            if (!price || price <= 0) {
+                alert('⚠️ من فضلك أدخل سعر صحيح');
+                priceInput.focus();
+                return;
+            }
+            
+            if (!category) {
+                alert('⚠️ من فضلك اختر القسم');
+                categoryInput.focus();
+                return;
+            }
+            
+            const categoryLabels = {
+                'perfume': 'عطور',
+                'arabic': 'عربي',
+                'french': 'فرنسي',
+                'oud': 'عود'
+            };
+            
+            const newProduct = {
+                id: Date.now(),
+                name: name,
+                price: price,
+                category: category,
+                categoryLabel: categoryLabels[category]
+            };
+            
+            products.push(newProduct);
+            saveProducts();
+            renderProducts();
+            updateOrderButton();
+            
+            nameInput.value = '';
+            priceInput.value = '';
+            categoryInput.value = '';
+            nameInput.focus();
+            
+            showToast('✅ تمت إضافة: ' + name);
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('🗑️ هل أنت متأكد من حذف هذا المنتج؟')) {
+                products = products.filter(p => p.id !== productId);
+                saveProducts();
+                renderProducts();
+                updateOrderButton();
+                showToast('🗑️ تم حذف المنتج');
+            }
+        }
+
+        function saveProducts() {
+            localStorage.setItem('mmp_products', JSON.stringify(products));
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('productsContainer');
+            
+            if (products.length === 0) {
+                container.innerHTML = '<div class="no-products">لا توجد منتجات مضافة بعد. أضف منتجك الأول! ✨</div>';
+            } else {
+                container.innerHTML = products.map(p => `
+                    <div class="product-card">
+                        <div class="product-info">
+                            <div class="product-name">${p.name}</div>
+                            <span class="product-category ${p.category}">${p.categoryLabel}</span>
+                        </div>
+                        <div class="product-price">${p.price} ج</div>
+                        <button class="delete-product" onclick="deleteProduct(${p.id})" title="حذف">🗑️</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function updateOrderButton() {
+            const btn = document.getElementById('orderBtn');
+            const countEl = document.getElementById('productsCount');
+            
+            countEl.textContent = 'عدد المنتجات: ' + products.length;
+            
+            if (products.length === 0) {
+                btn.disabled = true;
+                btn.textContent = '📲 اطلب الآن عبر واتساب (السلة فارغة)';
+            } else {
+                btn.disabled = false;
+                btn.textContent = '📲 اطلب الآن عبر واتساب';
+            }
+        }
+
+        function sendOrder() {
+            if (products.length === 0) {
+                alert('⚠️ لا توجد منتجات للطلب');
+                return;
+            }
+            
+            let message = '🛒 *طلب جديد من Mohamed Mostafa Perfume\'s*%0A%0A';
+            message += '📋 *المنتجات المطلوبة:*%0A';
+            
+            let total = 0;
+            products.forEach((p, i) => {
+                message += `${i+1}- ${p.name} (${p.categoryLabel}) : ${p.price} ج%0A`;
+                total += p.price;
+            });
+            
+            message += '%0A';
+            message += `📦 *عدد المنتجات:* ${products.length}%0A`;
+            message += `💰 *الإجمالي:* ${total} ج%0A`;
+            message += '%0A';
+            message += '📝 *ملاحظات:* الرجاء تأكيد الطلب والسعر النهائي مع الشحن%0A';
+            message += '%0A';
+            message += '✨ *Mohamed Mostafa Perfume\'s*';
+            
+            window.open('https://wa.me/201065069335?text=' + message, '_blank');
+        }
+
+        function showToast(msg) {
+            let toast = document.createElement('div');
+            toast.textContent = msg;
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--gold);
+                color: var(--black);
+                padding: 12px 25px;
+                border-radius: 25px;
+                z-index: 2000;
+                font-weight: bold;
+                animation: fadeInUp 0.3s ease, fadeOut 0.3s ease 1.5s forwards;
+                box-shadow: 0 5px 20px rgba(212,175,55,0.4);
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        const toastStyle = document.createElement('style');
+        toastStyle.textContent = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+                to { opacity: 1; transform: translateX(-50%) translateY(0); }
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(toastStyle);
+
+        init();
+    </script>
+
+</body>
+</html>
